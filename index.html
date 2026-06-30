@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cotton Grader</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+    <!-- ================= Header ================= -->
+    <header>
+        <h1>🌿 Cotton Grader</h1>
+        <p>Egyptian Cotton Classification System</p>
+    </header>
+
+    <!-- ================= Camera ================= -->
+    <section class="camera-section">
+        <!-- ✅ أُضيف muted لضمان autoplay في المتصفحات الحديثة -->
+        <video id="video" autoplay playsinline muted></video>
+        <canvas id="canvas" style="display:none;"></canvas>
+    </section>
+
+    <!-- ================= Buttons ================= -->
+    <section class="button-section">
+        <button id="btnCamera">📷 Open Camera</button>
+        <button id="btnCapture">📸 Capture</button>
+        <button id="btnAnalyze">🔬 Analyze</button>
+        <button id="btnReset">🔄 Reset</button>
+    </section>
+
+    <!-- ================= Images ================= -->
+    <section class="image-section">
+        <div class="card">
+            <h3>Original Image</h3>
+            <!-- ✅ أُضيف alt وsrc فارغ و style للإخفاء المبدئي -->
+            <img id="capturedImage" src="" alt="Captured cotton sample" style="display:none;">
+        </div>
+        <div class="card">
+            <h3>Processed Image</h3>
+            <!-- ✅ أُضيفت أبعاد افتراضية للـ canvas -->
+            <canvas id="processedCanvas" width="640" height="480"></canvas>
+        </div>
+    </section>
+
+    <!-- ================= Results ================= -->
+    <section class="results">
+        <h2>Analysis Results</h2>
+        <div class="result">
+            <span>Whiteness</span>
+            <span id="whiteValue">--</span>
+        </div>
+        <div class="result">
+            <span>Yellow</span>
+            <span id="yellowValue">--</span>
+        </div>
+        <div class="result">
+            <span>Trash</span>
+            <span id="trashValue">--</span>
+        </div>
+        <div class="result">
+            <span>Grade</span>
+            <span id="gradeValue">--</span>
+        </div>
+        <div class="result">
+            <span>Confidence</span>
+            <span id="confidenceValue">--</span>
+        </div>
+    </section>
+
+    <!-- ================= Status ================= -->
+    <section class="status-card">
+        <h2>Status</h2>
+        <p id="statusText">Ready</p>
+    </section>
+</div>
+
+<!-- ============================================
+OpenCV Library
+============================================= -->
+<!-- ✅ أُضيف onload لضمان جاهزية OpenCV قبل بدء التطبيق -->
+<script src="libs/opencv.js"></script>
+
+<!-- ============================================
+JavaScript Files
+============================================= -->
+<script src="js/camera.js"></script>
+<script src="js/processor.js"></script>
+<script src="js/classifier.js"></script>
+<script src="js/report.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
